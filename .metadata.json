@@ -1,6 +1,26 @@
 {
   "version": 1,
   "entries": {
+    "chan": {
+      "source": "https://github.com/lazycatNewton/skills/tree/main/chan",
+      "type": "github-subdir",
+      "installed_at": "2026-07-23T19:23:55.671689+08:00",
+      "repo_url": "https://github.com/lazycatNewton/skills.git",
+      "subdir": "chan",
+      "version": "cd36623",
+      "tree_hash": "ac494863ad1f8a9621fc4439ac821c27f24566bb",
+      "file_hashes": {
+        "SKILL.md": "sha256:3c6df4da365c1b9799d6dc5723749da06cde57e480f27cfd5c3cee46c60c34a4",
+        "install.md": "sha256:caa2127e0880dfbae104343dc56fd8a1c5c7a96493654f2d1ceb6b2529ff0a20",
+        "output/archive/chan/unfinished.md": "sha256:65825b67395ae814e14021835cd8a208e6914969b990250ef8888c06689ae61e",
+        "references/notion.md": "sha256:b6669b3f09d9db961d5073d8e0e1c0dd8c962cdcedd1f10cc26ad0c562112f95",
+        "scripts/bars_io.py": "sha256:03cd88c57093f27b7f723575869a7e4a8b44220433f48cfd3e41e6a927860ca8",
+        "scripts/chan_core.py": "sha256:185e2b68f9ba773ed7699e15b921e9234e831b4a873887ecba0f22053fcc9131",
+        "scripts/plot_bars.py": "sha256:d1dc887a855b14c63a4b90e05594614b4d323d2a4d8978253eaaacdabed09063",
+        "scripts/report.py": "sha256:67fa015a749b9713d5cbd1b90981a912a34bc1bc09cad6660355cfde110f58ba",
+        "scripts/save_bars.py": "sha256:c84d6291650f98a01c4439d50489d4f40d529d0cb2549e7bac71d75aaeae86df"
+      }
+    },
     "skillshare": {
       "source": "github.com/runkids/skillshare/skills/skillshare",
       "type": "github-subdir",
