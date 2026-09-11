@@ -5,7 +5,7 @@ description: |
   Use this skill whenever the user mentions "skillshare", runs skillshare commands,
   manages skills or agents (install, update, uninstall, sync, commit, audit, analyze, check, diff, search),
   or troubleshoots skill/agent configuration (orphaned symlinks, broken targets, sync
-  issues). Covers both global (~/.config/skillshare/) and project (.skillshare/)
+  issues). Covers both global (~/.config/skillshare/) and project (.skillshare/ or skillshare/)
   modes. Also use when: adding new AI tool targets (Claude, Cursor, Windsurf, etc.),
   setting target include/exclude filters or copy vs symlink mode, using backup/restore
   or trash recovery, piping skillshare output to scripts (--json), setting up CI/CD
@@ -15,13 +15,13 @@ description: |
   `.agentignore` and `enable`/`disable` for per-agent toggles.
 argument-hint: "[command] [target] [--json] [--dry-run] [-p|-g]"
 metadata:
-  version: v0.20.21
+  version: v0.20.29
 ---
 
 # Skillshare CLI
 
 Global: `~/.config/skillshare/skills/` → all AI CLIs. Project: `.skillshare/skills/` → repo-local.
-Auto-detects project mode when `.skillshare/config.yaml` exists. Force with `-p` or `-g`.
+Auto-detects project mode from `.skillshare/config.yaml` or `skillshare/config.yaml` (hidden wins when both exist). Force with `-p` or `-g`.
 
 ## Recipes
 
@@ -29,6 +29,7 @@ Auto-detects project mode when `.skillshare/config.yaml` exists. Force with `-p`
 ```bash
 skillshare init --no-copy --all-targets --git --skill  # Fresh global setup
 skillshare init -p --targets "claude,cursor"            # Fresh project setup
+skillshare init -p --visible                           # Use skillshare/ instead of .skillshare/
 skillshare init --copy-from claude --all-targets --git  # Import from existing CLI
 skillshare init --discover --select "windsurf"          # Add new AI tool later
 ```
@@ -170,8 +171,8 @@ skillshare sync --json                         # Sync results as JSON
 skillshare diff --json                         # Diff results as JSON
 skillshare install user/repo --json            # Install result as JSON (implies --force --all)
 skillshare update --all --json                 # Update results as JSON
-skillshare uninstall my-skill --json           # Uninstall result as JSON (implies --force)
-skillshare collect claude --json               # Collect result as JSON (implies --force)
+skillshare uninstall my-skill --json           # Global JSON; dirty tracked repos still require --force
+skillshare collect claude --json               # Collect result as JSON; existing items still require --force
 skillshare target list --json                  # Target list as JSON
 skillshare list --json                         # Skill list as JSON
 skillshare search react --json                 # Search results as JSON
